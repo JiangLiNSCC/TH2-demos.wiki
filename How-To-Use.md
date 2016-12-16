@@ -10,7 +10,7 @@
 
 # 主页上已经有了使用说明的软件
 
-Doc on (NSCC HomePage)[http://www.nscc-gz.cn/Apps/MaterialsEngineering.html?]
+Doc on [NSCC HomePage](http://www.nscc-gz.cn/Apps/MaterialsEngineering.html?)
 
 ---------
 
