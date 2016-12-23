@@ -2,12 +2,15 @@
 可以通过代理服务来使用 pip , wget ， curl 等工具。
 
 ## 启用方式：
+
 ```
 source /WORK/app/toolshs/setproxy.sh 12.10.133.131
 ```
+
 其中，12.10.133.131 是代理服务器的内部IP ， 目前使用代理服务器是 cn16355 .
 测试代理 ：
 在没有使用代理时 , wget 等应用是无法使用的 ：
+
 ```
 [nscc-gz_jiangli@ln2%tianhe2-C tests]$ wget http://www.baidu.com
 --2016-12-23 09:05:51--  http://www.baidu.com/
@@ -18,7 +21,8 @@ wget: 无法解析主机地址 “www.baidu.com”
 
 使用代理之后，可以正常访问到外网：
 
-```[nscc-gz_jiangli@ln2%tianhe2-C tests]$ source /WORK/app/toolshs/setproxy.sh 12.10.133.131
+```
+[nscc-gz_jiangli@ln2%tianhe2-C tests]$ source /WORK/app/toolshs/setproxy.sh 12.10.133.131
 [nscc-gz_jiangli@ln2%tianhe2-C tests]$ wget http://www.baidu.com
 --2016-12-23 09:07:12--  http://www.baidu.com/
 正在连接 12.10.133.131:9999... 已连接。
@@ -45,9 +49,12 @@ ping: unknown host www.baidu.com
 [nscc-gz_jiangli@ln2%tianhe2-C tests]$
 ```
 
+
 一些应用的代理设置方式和 curl 等的不同，则需要自己按照应用的要求额外设置。默认的设置脚本的内容是设置 http_proxy 环境变量 ：
 
-```[nscc-gz_jiangli@ln2%tianhe2-C tests]$ cat /WORK/app/toolshs/setproxy.sh 
+
+```
+[nscc-gz_jiangli@ln2%tianhe2-C tests]$ cat /WORK/app/toolshs/setproxy.sh 
 ip=$1
 export http_proxy=http://$ip:9999
 export ftp_proxy=ftp://$ip:9999
