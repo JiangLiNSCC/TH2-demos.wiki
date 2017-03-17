@@ -31,3 +31,4 @@ usage: rstudio-alloc
 - `rstudio-alloc`命令运行并获得网址后，该终端窗口可以关闭，并不影响浏览器的连接。
 - 浏览器中的连接因故断开后（如本地网络WIFI断开、电脑关闭等），只要重新打开网址即可恢复会话，无需重新运行`rstudio-alloc`命令。
 - 同一时间，一个账号只可连接一个RStudio会话。当有新浏览器打开Rstudio，原浏览器中的会话会被断开。
+- 想查看当前rstudio任务列表，可用命令`squeue -p rstudio`。
