@@ -38,7 +38,7 @@ export MODULEPATH=/BIGDATA/app/modulefiles
 
 ```
 export MODULEPATH=/BIGDATA/app/modulefiles
-eval "module() { eval \`/BIGDATA/app/Modules/3.2.10/bin/modulecmd $modules_shell \$*\`; }"
+eval "module() { eval \`/BIGDATA/app/Modules/3.2.10/bin/modulecmd bash \$*\`; }"
 ```
 
 在 ~/.bashrc 结尾添加 ：
