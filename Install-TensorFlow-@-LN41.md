@@ -48,11 +48,13 @@ Hello, TensorFlow!
 
 > URL 等参考 TensorFlow 官方指南 [安装过程](https://www.tensorflow.org/install/install_linux#the_url_of_the_tensorflow_python_package) [URL](https://www.tensorflow.org/install/install_linux#the_url_of_the_tensorflow_python_package)
 
-# 其他
-* 第一次安装时直接 ./configure 安装的Python , 导致 tensorflow 安装完出现 ： ```    undefined symbol: PyUnicodeUCS4_AsUTF8String
-``` , 后来参考 [centos7.1搭建tensorflow-1.0.1运行环境](http://www.infocool.net/kb/WWW/201703/317491.html)
+## 其他
+* 第一次安装时直接 ./configure 安装的Python , 导致 tensorflow 安装完出现 ： `undefined symbol: PyUnicodeUCS4_AsUTF8String
+` , 后来参考 [centos7.1搭建tensorflow-1.0.1运行环境](http://www.infocool.net/kb/WWW/201703/317491.html)
+
 
 # GPU 版 
+
 Py 2.7.9 , GPU , tensorflow 1.0.1 
 
 安装
@@ -133,8 +135,6 @@ Hello, TensorFlow!
 
 # 其他说明 
 
-如果需要提前的PYTHON 包可以和我联系 ，
-
-如果需要的PYTHON 包太多，特别是有很多非通用的包的话可以在自己的账号目录下创建 virtualenv 环境 。
-
-自己的PYTHON 环境需要通过 PIP 安装包时可以联系我使用PROXY.  
+* 如果需要在环境中添加PYTHON 包可以和我联系 
+* 如果需要的PYTHON 包太多，特别是有很多非通用的包的话可以在自己的账号目录下创建 virtualenv 环境 
+* 自己的PYTHON 环境需要通过 PIP 安装包时可以联系我使用PROXY.  
