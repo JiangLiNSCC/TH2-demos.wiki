@@ -4,7 +4,7 @@
 因为这是GPU 分区，就只配置 GPU 版本的 Module 咯。
 
 ```
-module load TensorFlow/1.0.1-gpu
+module load TensorFlow/1.0.1-gpu-py2
 ```
 
 
