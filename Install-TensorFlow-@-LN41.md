@@ -228,7 +228,7 @@ $ which python3
 /BIGDATA/app/Python/3.6.1/bin/python3
 $ which pip3
 /BIGDATA/app/Python/3.6.1/bin/pip3
-$ pip3 install pandas scikit-learn virtualenv
+$ pip3 install pandas scipy scikit-learn virtualenv
 $ which virtualenv
 /BIGDATA/app/Python/3.6.1/bin/virtualenv
 $ mkdir -p /BIGDATA/app/TensorFlow/python-venv/py3.6.1-gpu
