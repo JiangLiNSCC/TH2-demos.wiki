@@ -16,17 +16,6 @@ module load TensorFlow/1.0.1-gpu-py2
 TensorFlow/1.0.1-gpu-py2   TensorFlow/1.0.1-gpu-py3.6
 
 [nscc_ts_gpu@ln41%tianhe2-G ~]$ module load TensorFlow/1.0.1-gpu-py3.6
-cmdPath.c(159):ERROR:11: Usage is 'prepend-path path-variable directory'
-TensorFlow/1.0.1-gpu-py3.6(30):ERROR:102: Tcl command execution failed: prepend-path LD_LIBRARY_PATH/BIGDATA/app/Python/3.6.1/lib
-
-[nscc_ts_gpu@ln41%tianhe2-G ~]$ vi /BIGDATA/app/modulefiles/TensorFlow/1.0.1-gpu-py3.6
-[nscc_ts_gpu@ln41%tianhe2-G ~]$ exit
-logout
-Connection to ln41-ib0 closed.
-[nscc-gz_yingzhong@ln2%tianhe2-C cudnn]$ ssh -i ~/keys/nscc_ts_gpu.id nscc_ts_gpu@ln41-ib0
-Warning: Permanently added 'ln41-ib0' (RSA) to the list of known hosts.
-Last login: Wed Apr 12 09:43:01 2017 from ln2-ib0
-[nscc_ts_gpu@ln41%tianhe2-G ~]$ module load TensorFlow/1.0.1-gpu-py3.6
 [nscc_ts_gpu@ln41%tianhe2-G ~]$ yhrun -n 1 python /BIGDATA/app/TensorFlow/testtf.py
 I tensorflow/stream_executor/dso_loader.cc:135] successfully opened CUDA library libcublas.so.8.0 locally
 I tensorflow/stream_executor/dso_loader.cc:135] successfully opened CUDA library libcudnn.so.5 locally
