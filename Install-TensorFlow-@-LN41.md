@@ -10,6 +10,11 @@ module load TensorFlow/1.0.1-gpu-py2
 ## Quick Example
 
 ```
+[nscc_ts_gpu@ln41%tianhe2-G ~]$ module avail TensorFlow
+
+------------------------ /BIGDATA/app/modulefiles ---------------------------------------
+TensorFlow/1.0.1-gpu-py2   TensorFlow/1.0.1-gpu-py3.6
+
 [nscc_ts_gpu@ln41%tianhe2-G ~]$ module load TensorFlow/1.0.1-gpu-py3.6
 cmdPath.c(159):ERROR:11: Usage is 'prepend-path path-variable directory'
 TensorFlow/1.0.1-gpu-py3.6(30):ERROR:102: Tcl command execution failed: prepend-path LD_LIBRARY_PATH/BIGDATA/app/Python/3.6.1/lib
