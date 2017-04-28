@@ -193,4 +193,74 @@ I0520 16:30:03.441401 19425 sgd_solver.cpp:106] Iteration 1600, lr = 0.00894657
 ```
 运算一切正常，本演示结束 。
 
+## 4.LN41 环境下CAFFE的使用
+
+### 使用 module 工具查看可用环境并加载
+
+```
+[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ module avail caffe
+
+------------------------------------------------------------------------------------------ /BIGDATA/app/modulefiles -------------------------------------------------------------------------------------------
+caffe/cudnn
+[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ module load caffe/cudnn
+```
+
+### 演示计算 
+
+```
+[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ yhrun -p gpu -c 24 -n 1 caffe train --solver=examples/cifar10/cifar10_quick_solver.prototxt
+I0428 16:55:13.732276  1691 caffe.cpp:217] Using GPUs 0
+I0428 16:55:25.313719  1691 caffe.cpp:222] GPU 0: Tesla K80
+I0428 16:55:27.366025  1691 solver.cpp:48] Initializing solver from parameters:
+test_iter: 100
+test_interval: 500
+base_lr: 0.001
+display: 100
+max_iter: 4000
+lr_policy: "fixed"
+momentum: 0.9
+weight_decay: 0.004
+snapshot: 4000
+snapshot_prefix: "examples/cifar10/cifar10_quick"
+solver_mode: GPU
+device_id: 0
+net: "examples/cifar10/cifar10_quick_train_test.prototxt"
+train_state {
+  level: 0
+  stage: ""
+}
+snapshot_format: HDF5
+I0428 16:55:27.391957  1691 solver.cpp:91] Creating training net from net file: examples/cifar10/cifar10_quick_train_test.prototxt
+I0428 16:55:27.430917  1691 net.cpp:322] The NetState phase (0) differed from the phase (1) specified by a rule in layer cifar
+I0428 16:55:27.430982  1691 net.cpp:322] The NetState phase (0) differed from the phase (1) specified by a rule in layer accuracy
+I0428 16:55:27.431417  1691 net.cpp:58] Initializing net from parameters:
+name: "CIFAR10_quick"
+```
+...
+```
+I0428 16:56:16.794607  1691 solver.cpp:317] Iteration 4000, loss = 0.613817
+I0428 16:56:16.794644  1691 solver.cpp:337] Iteration 4000, Testing net (#0)
+I0428 16:56:17.164870  1691 solver.cpp:404]     Test net output #0: accuracy = 0.7087
+I0428 16:56:17.164904  1691 solver.cpp:404]     Test net output #1: loss = 0.861607 (* 1 = 0.861607 loss)
+I0428 16:56:17.164909  1691 solver.cpp:322] Optimization Done.
+I0428 16:56:17.164913  1691 caffe.cpp:254] Optimization Done.
+[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ 
+```
+
+可以看到约1min 计算就完成了。
+这里为了方便演示用yhrun 提交的计算任务，实际使用过程中请使用yhbatch 提交计算。
+另外每个GPU 节点实际有两款K80 GPU , 请合理利用。
+
+### 拷贝和安装 
+
+可从官网下载最新的caffe 代码 ， 或者从 /BIGDATA/app/caffe/cudnn/ 拷贝一份到本地文件夹，进入后 
+
+1. 加载库环境 module load caffe/cudnn ， 如果需要对这些库环境进行修改，可以通过环境变量进行重新设置
+> /BIGDATA/app/caffe/caffe-cp 是caffe 依赖的第三方环境的一个拷贝，具体可以参考ln2 上的 modulefile  caffe/v20161130-gpu-cudnn
+
+2. 按需求修改 Makefile.config , 大部分设置可以参考 /BIGDATA/app/caffe/cudnn/Makefile.config
+
+3. make -j 12 
+
+
 
