@@ -208,7 +208,7 @@ caffe/cudnn
 ### 演示计算 
 
 ```
-[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ yhrun -p gpu -c 24 -n 1 caffe train --solver=examples/cifar10/cifar10_quick_solver.prototxt
+[nscc-gz_jiangli@ln41%tianhe2-G caffe]$ yhrun -p gpu --cpu_bind=none -n 1 caffe train --solver=examples/cifar10/cifar10_quick_solver.prototxt
 I0428 16:55:13.732276  1691 caffe.cpp:217] Using GPUs 0
 I0428 16:55:25.313719  1691 caffe.cpp:222] GPU 0: Tesla K80
 I0428 16:55:27.366025  1691 solver.cpp:48] Initializing solver from parameters:
