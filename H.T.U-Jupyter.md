@@ -30,6 +30,7 @@ $ yhqueue
             462490      work  jupyter nscc-gz_jian  R       1:22      1 cn12181
 ```
 如此例中查得在cn12181 结点
+
 2. 通过ssh 登录到此结点执行端口转发的命令 
 
 ```
