@@ -1,51 +1,54 @@
-# 如何在天河二号上使用 Jupyter
+## 如何在天河二号上使用 Jupyter
 
-## 环境加载
-这里是直接通过脚本来加载。其实就是设置环境变量 PATH .
+### 1. 加载模块：
 ```
-$ source /WORK/app/jupyter/set.sh
-```
-> 第一次启动时，set.sh 脚本会调用脚本 /WORK/app/jupyter/genpw.py  来让用户创建密码。
-以后登录时，用户可以直接用以前的密码，不用再重设。如果需要重设密码，主动调用脚本 /WORK/app/jupyter/genpw.py  。
-
-如果一切顺利，执行 which jupyter 会显示结果 ： /WORK/app/jupyter/pyenv/versions/3.5.1/bin/jupyter
-
-## 启动
-
-在计算节点上启动Jupyter 环境 ：
-
-```
-$ yhrun -n 1 -c 24  jupyter notebook --no-browser --ip=0.0.0.0 --port 8000
+$ module load jupyter
 ```
 
-出现类似 “[I 11:32:02.526 NotebookApp] The Jupyter Notebook is running at: http://0.0.0.0:8000/” 的字样时即说明Jupyter 已经成功启动了 。
-
-## 端口转发 
-
-由于用户在外网无法直接访问计算节点，需要通过跳板进行端口转发。目前可用于端口转发的节点是 ln9 , 用户需通过如下操作来进行端口转发的操作 。
-1. 在另外一个窗口中使用yhqueue 命令查看jupyter 启动的节点 
+### 2. 生成配置文件并设置密码。
+只需设置一次。没有配置文件或密码，无法启动jupyter notebook server。如果之前配置过，请跳过此步。
 ```
-$ yhqueue
-             JOBID PARTITION     NAME         USER ST       TIME  NODES NODELIST(REASON)
-            462490      work  jupyter nscc-gz_jian  R       1:22      1 cn12181
+$ jupyter notebook --generate-config
+Writing default config to: /HOME/nscc-user123/.jupyter/jupyter_notebook_config.py
+$ python
+>>> from notebook.auth import passwd; passwd()
+Enter password:
+Verify password:
+'sha1:fee779b81074:24f0b7f6808fdebdfbacd02937b86355474e7253'
+>>> exit()
 ```
-如此例中查得在cn12181 结点
-
-2. 通过ssh 登录到此结点执行端口转发的命令 
-
+生成配置文件保存在`/HOME/nscc-user123/.jupyter/jupyter_notebook_config.py`。编辑该文件，将上面获得的哈希值赋给`c.NotebookApp.password`。如：
 ```
-$ ssh cn12181
-[cn12181]$ ssh -R 9701:$HOSTNAME:8000 ln9
-[ln9]$ 
+c.NotebookApp.password = 'sha1:fee779b81074:24f0b7f6808fdebdfbacd02937b86355474e7253'
 ```
-注意其中执行的端口转发的命令ssh -R 9701:$HOSTNAME:8000 ln9 ， 将 ln9 的 9701 端口转发到了 当前节点的8000 端口（启动Jupyter 的端口） 。 转发成功后就可以在本地通过 http://172.16.23.19:9701 来访问这个计算节点上的Jupyter 了 。
 
-说明 ： 如果端口被占用ssh 不会给出提示，并导致无法访问，所以不行的时候端口转发多尝试几次不同的端口（ 即尝试9701之后的其他端口 ）。 
+### 3. 请求资源并启动服务器并获得网址：`jupyter_alloc`
+```
+$ jupyter_alloc
+[2017-05-08 14:23:03] Submitted batch job 509217
+[2017-05-08 14:23:08] job not started yet, waiting... (press Ctrl-C to cancel it)
+[2017-05-08 14:23:13] job started! Now wait for the jupyter server URL...
+Proxy established. Visit jupyter notebook server via:  http://172.16.12.34:56789
+[2017-05-08 14:23:49] Jupyter URL and logs are also kept in: slurm-509217.out
+[2017-05-08 14:23:49] To stop this job, use command 'scancel 509217'
+```
+运行后稍等一两分钟，终端会输出服务器网址（上例中为`http://172.16.12.34:56789`）。如果屏幕没有输出，请从slurm-xxxx.out文件中查看。`jupyter_alloc`命令也可接受`sbatch`参数。比如，用`-p`参数指定特定计算分区，用`-t`参数限制运行时间等。
 
-## 关闭　
+### 3. 用浏览器打开网址，即可使用。
+输入密码：
 
-使用完记得退出任务，不然会一直计费。
+![login](https://github.com/JiangLiNSCC/TH2-demos/blob/master/jupyter_login.png)
 
+运行代码：
 
+![code](https://github.com/JiangLiNSCC/TH2-demos/blob/master/jupyter_code.png)
 
+### 4. 使用完毕结束Jupyter作业：`scancel`
+不使用服务时，请运行`scancel <jobid>`终止作业，以免浪费机时。
 
+### 注意：
+* 运行`jupyter_alloc`时，如果当前计算资源不足，可能需要排队等候。
+* `jupyter_alloc`命令运行并获得网址后，该终端窗口可以关闭，并不影响浏览器的连接。
+* 有关设置和安全请参考Jupyter文档：
+  * https://jupyter.readthedocs.io
+  * http://jupyter-notebook.readthedocs.io/en/latest/public_server.html
