@@ -49,6 +49,7 @@ Proxy established. Visit jupyter notebook server via:  http://172.16.12.34:56789
 ### 注意：
 * 运行`jupyter_alloc`时，如果当前计算资源不足，可能需要排队等候。
 * `jupyter_alloc`命令运行并获得网址后，该终端窗口可以关闭，并不影响浏览器的连接。
+* 如果无法打开网址，1）检查网络连接是否正常，2）查看slurm-xxxxx.out内的报错信息，3）向技术支持反映情况。
 * 有关设置和安全请参考Jupyter文档：
   * https://jupyter.readthedocs.io
   * http://jupyter-notebook.readthedocs.io/en/latest/public_server.html
