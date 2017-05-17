@@ -145,10 +145,11 @@ X 环境的问题?
 >
 >VNC与操作系统无关，因此可跨平台使用，例如可用Windows连接到某Linux的电脑，反之亦同。甚至在没有安装客户端程序的电脑中，只要有支持JAVA的浏览器，也可使用。
 
-[天河VPN](https://github.com/JiangLiNSCC/TH2-demos/blob/master/Use%20VNC%20.ipynb)
+~[天河VPN](https://github.com/JiangLiNSCC/TH2-demos/blob/master/Use%20VNC%20.ipynb)~
 
-* **目前转发服务器 ln6 故障中**
-* **目前在采购GPU ，以支持高性能的渲染环境**
+~* **目前转发服务器 ln6 故障中**~
+~* **目前在采购GPU ，以支持高性能的渲染环境**~
+
 ```
   $source runvnc.sh
 123456 654321 docker
@@ -156,9 +157,13 @@ Submitted batch job 416772
     http://172.16.23.16:6080/vnc.html?host=172.16.23.16&port=6080
 ```
 
+* 此示例代码已经失效
+
+
+
 ![use vnc](https://camo.githubusercontent.com/b44d165df09b2418fe6cfa48fe171e2dbc3d1ab1/68747470733a2f2f636c6f75642e67697468756275736572636f6e74656e742e636f6d2f6173736574732f31353035383234362f31353533383334342f32346162383162342d323261652d313165362d393436322d6662643939306565656562362e6a7067)
 
-### 在采购的商业远程可视化软件
+* 目前已部署了天河星光系统，大部分的可视化需求可通过此系统完成，具体请咨询市场部门
 
 进行中
 
