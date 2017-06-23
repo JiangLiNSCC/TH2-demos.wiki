@@ -8,6 +8,9 @@
 
 > -- LiJIang 20161215
 
+[目前在GPU 分区（LN41） 部署了最新的TensorFlow ](https://github.com/JiangLiNSCC/TH2-demos/wiki/Install-TensorFlow-@-LN41)
+> -- LiJiang 20170623
+
 # Quick Run
 
 ```
