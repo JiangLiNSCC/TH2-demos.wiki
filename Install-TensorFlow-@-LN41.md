@@ -124,6 +124,9 @@ Hello, TensorFlow!
 Py 2.7.9 , GPU , tensorflow 1.0.1 
 
 安装
+
+> 即使下载了whl文件，安装过程中还是会有网络请求。
+
 ```
 $ virtualenv --system-site-packages /BIGDATA/app/TensorFlow/python-venv/py2.9-gpu
 $ source /BIGDATA/app/TensorFlow/python-venv/py2.9-gpu/bin/activate
