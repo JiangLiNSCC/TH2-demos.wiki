@@ -60,6 +60,7 @@ $ mkdir -p /BIGDATA/app/PyTorch/python-venv/py2.7-CUDA8
 $ which virtualenv
 /BIGDATA/app/Python/2.7.9/bin/virtualenv
 $ virtualenv --system-site-packages /BIGDATA/app/PyTorch/python-venv/py2.7-CUDA8
+$ source /BIGDATA/app/PyTorch/python-venv/py2.7-CUDA8/bin/activate
 ```
 
 * Python 3.6 的与之类似，但会发现直接这样active 后会出错，是由于python 3 多了 libpython3.6m.so.1.0 这个库需要加到 LD_LIBRARY_PATH 中
