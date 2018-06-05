@@ -8,7 +8,7 @@ GPU: 2块 Nvidia Tesla K80加速卡，每块卡载有24 GB内存
 节点间通过InfiniBand网络互联
 ```
 #### 已安装的程序：
-可用`module avail`命令查看已经配置好的模块。然后用`module load xxx`加载。其中`deeplearning/17Q4`集成了多个深度学习相关软件，基于python2.7 (anaconda)，包含CUDA/8.0, cudnn 6.0, tensorflow, theano, keras, and others。
+可用`module avail`命令查看已经配置好的模块。然后用`module load xxx`加载。其中`deeplearning/18Q2`集成了多个深度学习相关软件，基于python2.7 (anaconda)，包含CUDA/8.0, cudnn/6.0, caffe/1.0, caffe2, pytorch/0.5a(20180509), tensorflow/1.6, opencv/3, Keras/2.1, scikit-learn/0.19, and others。
 
 ## 方法一：批量式
 ------------------------------------
@@ -22,7 +22,7 @@ ln41
 ```
 [myname@ln41%tianhe2-G test]$ cat myjob.sh
 #!/bin/bash
-source /BIGDATA/app/toolshs/cnmodule_GPU.sh
+source /BIGDATA1/app_GPU/toolshs/moduleenv.sh
 module load TensorFlow/1.3-gpu-py2.7
 python train.py
 ```
@@ -60,7 +60,7 @@ yhalloc: Granted job allocation 26259
 
 #### 2. 加载模块
 ```
-[myname@gn06%tianhe2-G test]$ source /BIGDATA/app/toolshs/cnmodule_GPU.sh
+[myname@gn06%tianhe2-G test]$ source /BIGDATA1/app_GPU/toolshs/moduleenv.sh
 [myname@gn06%tianhe2-G test]$ module load TensorFlow/1.3-gpu-py2.7 # 加载模块
 ```
 
